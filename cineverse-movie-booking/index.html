@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0c12" />
+    <meta
+      name="description"
+      content="Discover movies, choose your seats and book your next cinema night with CineVerse."
+    />
+    <title>CineVerse — Movie Tickets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a href="#home" class="brand" aria-label="CineVerse home"
+        ><span class="brand-icon">C</span><span>Cine<span>Verse</span></span></a
+      >
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home">Home</a
+        ><a class="nav-link" href="#movies">Movies</a
+        ><a class="nav-link" href="#cinemas">Cinemas</a
+        ><a class="nav-link" href="#offers">Offers</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="openSearch" aria-label="Search movies">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.7" />
+            <path d="m16 16 4.2 4.2" />
+          </svg>
+        </button>
+        <button class="location-pill" id="locationButton">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" /></svg
+          ><span>Bengaluru</span><span class="chevron">⌄</span>
+        </button>
+        <button
+          class="profile-btn"
+          id="profileButton"
+          aria-label="Open profile"
+        >
+          AK
+        </button>
+        <button class="menu-btn" id="mobileMenu" aria-label="Toggle menu">
+          ☰
+        </button>
+      </div>
+      <nav class="mobile-nav" id="mobileNav">
+        <a href="#home">Home</a><a href="#movies">Movies</a
+        ><a href="#cinemas">Cinemas</a><a href="#offers">Offers</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-backdrop" id="heroBackdrop"></div>
+        <div class="hero-content">
+          <div class="hero-kicker">
+            <span class="live-dot"></span> THE BIG SCREEN EXPERIENCE
+          </div>
+          <p class="hero-overline">CINEVERSE ORIGINALS</p>
+          <h1 id="heroTitle">Stories worth<br /><em>watching.</em></h1>
+          <p class="hero-description" id="heroDescription">
+            Find your next favorite film. Great stories, immersive sound, and a
+            seat with your name on it.
+          </p>
+          <div class="hero-meta">
+            <span class="rating-badge">★ 8.9</span
+            ><span id="heroGenre">Sci-Fi · Adventure</span
+            ><span class="meta-divider"></span><span>2h 18m</span
+            ><span class="age-badge">UA 13+</span>
+          </div>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" id="heroBook">
+              <span>▻</span> Book tickets</button
+            ><a href="#movies" class="btn btn-ghost"
+              >Explore movies <span>↗</span></a
+            >
+          </div>
+          <div class="hero-pagination">
+            <button
+              class="hero-dot active"
+              data-slide="0"
+              aria-label="Featured movie 1"
+            ></button
+            ><button
+              class="hero-dot"
+              data-slide="1"
+              aria-label="Featured movie 2"
+            ></button
+            ><button
+              class="hero-dot"
+              data-slide="2"
+              aria-label="Featured movie 3"
+            ></button
+            ><span id="slideCounter">01 <i>/ 03</i></span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img
+            id="heroPoster"
+            src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=900&q=85"
+            alt="Featured cinematic artwork"
+          />
+          <div class="poster-shade"></div>
+          <div class="floating-rating">
+            <span>★</span>
+            <div>
+              <strong>Top rated</strong><small>Audience favorite</small>
+            </div>
+          </div>
+        </div>
+        <div class="hero-bottom-fade"></div>
+      </section>
+
+      <section class="quick-search" aria-label="Find a movie">
+        <div class="quick-search-title">
+          <span class="search-symbol">⌕</span>
+          <div>
+            <strong>Find your movie</strong
+            ><small>Plan your perfect movie night</small>
+          </div>
+        </div>
+        <label class="search-field"
+          ><span>⌕</span
+          ><input
+            id="quickSearchInput"
+            type="search"
+            placeholder="Search movies, genres..."
+            autocomplete="off"
+          /><kbd>⌘ K</kbd></label
+        >
+        <label class="select-field"
+          ><span class="field-icon">▦</span
+          ><select id="languageFilter" aria-label="Filter by language">
+            <option value="All">All languages</option>
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Kannada</option>
+            <option>Japanese</option>
+          </select></label
+        >
+        <button class="btn btn-primary search-submit" id="findMovies">
+          Find movies <span>→</span>
+        </button>
+      </section>
+
+      <section class="content-section" id="movies">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">NOW SHOWING</p>
+            <h2>Movies you'll love<span class="accent-dot">.</span></h2>
+            <p class="section-subtitle">
+              Handpicked stories, ready for the big screen.
+            </p>
+          </div>
+          <button class="view-all" id="viewAllMovies">
+            View all movies <span>→</span>
+          </button>
+        </div>
+        <div class="filter-row" id="genreFilters">
+          <button class="filter-chip active" data-genre="All">
+            All movies <span>08</span></button
+          ><button class="filter-chip" data-genre="Action">Action</button
+          ><button class="filter-chip" data-genre="Sci-Fi">Sci-Fi</button
+          ><button class="filter-chip" data-genre="Drama">Drama</button
+          ><button class="filter-chip" data-genre="Animation">Animation</button
+          ><button class="filter-chip" data-genre="Thriller">Thriller</button>
+        </div>
+        <div class="movie-grid" id="movieGrid"></div>
+        <div class="no-results" id="noResults" hidden>
+          <span>⌕</span>
+          <h3>No movies found</h3>
+          <p>Try another title, language, or genre.</p>
+          <button class="btn btn-ghost" id="resetFilters">Reset filters</button>
+        </div>
+      </section>
+
+      <section class="experience-banner" id="cinemas">
+        <div class="experience-copy">
+          <span class="pill-label">MORE THAN A MOVIE</span>
+          <h2>Make it a <em>cinema</em><br />kind of night.</h2>
+          <p>
+            Premium screens, immersive audio, reclining seats and the snacks you
+            love. Your movie night deserves more.
+          </p>
+          <button class="btn btn-light" id="exploreCinemas">
+            Explore our cinemas <span>→</span>
+          </button>
+        </div>
+        <div class="experience-art">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="screen-visual">
+            <div class="screen-glow"></div>
+            <span>YOUR SEAT<br />IS WAITING</span>
+          </div>
+          <div class="seat seat-one"></div>
+          <div class="seat seat-two"></div>
+          <div class="seat seat-three"></div>
+        </div>
+      </section>
+
+      <section class="offers-section" id="offers">
+        <div class="section-header compact">
+          <div>
+            <p class="section-eyebrow">EXTRA MAGIC</p>
+            <h2>Little perks, <span class="accent-dot">big smiles.</span></h2>
+          </div>
+          <span class="offer-note">Good movies. Better deals.</span>
+        </div>
+        <div class="offer-grid">
+          <article class="offer-card offer-purple">
+            <div class="offer-illustration ticket-illustration">✦</div>
+            <div class="offer-text">
+              <span>FIRST BOOKING</span>
+              <h3>Your first ticket,<br />10% off.</h3>
+              <p>Welcome to your new movie ritual.</p>
+              <button class="copy-code" data-code="CINE10">
+                CINE10 <span>Copy code</span> ↗
+              </button>
+            </div>
+          </article>
+          <article class="offer-card offer-orange">
+            <div class="offer-illustration popcorn-illustration">🍿</div>
+            <div class="offer-text">
+              <span>WEEKEND TREAT</span>
+              <h3>More popcorn.<br />Less spending.</h3>
+              <p>Save on selected weekend shows.</p>
+              <button class="copy-code" data-code="POPCORN">
+                POPCORN <span>Copy code</span> ↗
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <a href="#home" class="brand"
+          ><span class="brand-icon">C</span
+          ><span>Cine<span>Verse</span></span></a
+        >
+        <p>Your seat to something extraordinary.</p>
+        <div class="footer-socials">
+          <a href="#home" aria-label="Instagram">◎</a
+          ><a href="#home" aria-label="Facebook">f</a
+          ><a href="#home" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CineVerse. Made for movie lovers.</span>
+        <div>
+          <a href="#home">Privacy</a><a href="#home">Terms</a
+          ><a href="#contact">Help & support</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="bookingDialog" class="booking-dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="section-eyebrow">YOUR MOVIE NIGHT</p>
+          <h2>Book your seats</h2>
+        </div>
+        <button
+          class="close-dialog"
+          data-close="bookingDialog"
+          aria-label="Close booking"
+        >
+          ×
+        </button>
+      </div>
+      <div class="booking-movie">
+        <img id="bookingPoster" src="" alt="" />
+        <div>
+          <h3 id="bookingMovieTitle">Movie title</h3>
+          <p id="bookingMovieMeta">Genre · language · duration</p>
+          <div class="booking-rating">
+            ★ <span id="bookingRating">8.5</span>
+            <span class="muted">audience rating</span>
+          </div>
+        </div>
+      </div>
+      <div class="booking-step">
+        <div class="step-title">
+          <span class="step-number">1</span>
+          <div>
+            <strong>Choose a cinema</strong
+            ><small>Pick a location near you</small>
+          </div>
+        </div>
+        <select id="cinemaSelect" class="full-select">
+          <option value="CineVerse Luxe · Orion Mall">
+            CineVerse Luxe · Orion Mall
+          </option>
+          <option value="CineVerse PVR · Central Mall">
+            CineVerse PVR · Central Mall
+          </option>
+          <option value="CineVerse IMAX · Galaxy Centre">
+            CineVerse IMAX · Galaxy Centre
+          </option>
+        </select>
+      </div>
+      <div class="booking-step">
+        <div class="step-title">
+          <span class="step-number">2</span>
+          <div>
+            <strong>Choose date</strong><small>Select your show date</small>
+          </div>
+        </div>
+        <div class="date-options" id="dateOptions"></div>
+      </div>
+      <div class="booking-step">
+        <div class="step-title">
+          <span class="step-number">3</span>
+          <div>
+            <strong>Choose showtime</strong><small>All times are local</small>
+          </div>
+        </div>
+        <div class="time-options" id="timeOptions">
+          <button class="time-option active" data-time="10:30 AM">
+            10:30 AM</button
+          ><button class="time-option" data-time="1:45 PM">1:45 PM</button
+          ><button class="time-option" data-time="5:15 PM">5:15 PM</button
+          ><button class="time-option" data-time="9:00 PM">9:00 PM</button>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" id="continueSeats">
+        Choose seats <span>→</span>
+      </button>
+    </dialog>
+
+    <dialog id="seatDialog" class="seat-dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="section-eyebrow">STEP 2 OF 2</p>
+          <h2>Select your seats</h2>
+        </div>
+        <button
+          class="close-dialog"
+          data-close="seatDialog"
+          aria-label="Close seat selection"
+        >
+          ×
+        </button>
+      </div>
+      <div class="seat-movie-line">
+        <strong id="seatMovieTitle">Movie</strong
+        ><span id="seatShowDetails">Today · 10:30 AM</span>
+      </div>
+      <div class="screen-wrap">
+        <div class="screen-shape"></div>
+        <span>SCREEN THIS WAY</span>
+      </div>
+      <div class="seat-legend">
+        <span><i class="legend-seat available"></i>Available</span
+        ><span><i class="legend-seat selected"></i>Selected</span
+        ><span><i class="legend-seat occupied"></i>Occupied</span>
+      </div>
+      <div class="seat-map" id="seatMap"></div>
+      <div class="seat-footer">
+        <div class="seat-summary">
+          <small>Selected seats</small
+          ><strong id="selectedSeatNames">None selected</strong
+          ><span id="seatPrice">Choose seats to see total</span>
+        </div>
+        <button class="btn btn-primary" id="confirmBooking" disabled>
+          Confirm booking <span>→</span>
+        </button>
+      </div>
+    </dialog>
+
+    <dialog id="confirmationDialog" class="confirmation-dialog">
+      <button
+        class="close-dialog confirm-close"
+        data-close="confirmationDialog"
+        aria-label="Close confirmation"
+      >
+        ×
+      </button>
+      <div class="success-icon">✓</div>
+      <p class="section-eyebrow">BOOKING CONFIRMED</p>
+      <h2>It's movie time<span class="accent-dot">!</span></h2>
+      <p class="confirmation-intro">
+        Your demo booking is ready. Save the details for your movie night.
+      </p>
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <span>CINEVERSE <small>ADMIT ONE</small></span
+          ><span class="ticket-status">CONFIRMED</span>
+        </div>
+        <div class="ticket-main">
+          <img id="confirmPoster" src="" alt="" />
+          <div>
+            <h3 id="confirmTitle">Movie title</h3>
+            <p id="confirmCinema">Cinema name</p>
+            <p id="confirmDateTime">Date · Time</p>
+            <strong id="confirmSeats">Seats</strong>
+          </div>
+        </div>
+        <div class="ticket-total">
+          <span>Total paid <small>Demo only — no payment taken</small></span
+          ><strong id="confirmTotal">₹0</strong>
+        </div>
+        <div class="ticket-reference">
+          BOOKING REF <strong id="bookingReference">CV-000000</strong>
+        </div>
+      </div>
+      <button class="btn btn-primary full-btn" id="doneBooking">
+        Done <span>✓</span>
+      </button>
+    </dialog>
+
+    <dialog id="searchDialog" class="search-dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="section-eyebrow">FIND YOUR NEXT FAVORITE</p>
+          <h2>Search movies</h2>
+        </div>
+        <button
+          class="close-dialog"
+          data-close="searchDialog"
+          aria-label="Close search"
+        >
+          ×
+        </button>
+      </div>
+      <label class="search-modal-field"
+        ><span>⌕</span
+        ><input
+          id="modalSearchInput"
+          type="search"
+          placeholder="Movie title, genre, language..."
+      /></label>
+      <p class="search-hint">Try “action”, “Hindi”, or a movie title.</p>
+      <button class="btn btn-primary full-btn" id="modalSearchSubmit">
+        Show results <span>→</span>
+      </button>
+    </dialog>
+    <dialog id="profileDialog" class="small-dialog">
+      <button
+        class="close-dialog"
+        data-close="profileDialog"
+        aria-label="Close profile"
+      >
+        ×
+      </button>
+      <div class="profile-avatar">AK</div>
+      <h2>Welcome, movie lover</h2>
+      <p>
+        This frontend demo doesn't use real accounts. Your bookings are not sent
+        to a server.
+      </p>
+      <button class="btn btn-primary full-btn" data-close="profileDialog">
+        Got it
+      </button>
+    </dialog>
+    <dialog id="locationDialog" class="small-dialog">
+      <button
+        class="close-dialog"
+        data-close="locationDialog"
+        aria-label="Close location"
+      >
+        ×
+      </button>
+      <div class="location-icon">⌖</div>
+      <h2>Choose your city</h2>
+      <p>Choose a demo location to personalize the cinema experience.</p>
+      <select id="citySelect" class="full-select">
+        <option>Bengaluru</option>
+        <option>Mumbai</option>
+        <option>Delhi</option>
+        <option>Pune</option>
+        <option>Hyderabad</option></select
+      ><button class="btn btn-primary full-btn" id="saveCity">
+        Update location
+      </button>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

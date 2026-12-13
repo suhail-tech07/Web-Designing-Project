@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#24140f" />
+    <title>Foodie — Restaurant Online Ordering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-heading">
+        <h1>Restaurant Online Ordering<br /><span>Website Layout</span></h1>
+        <p>A delicious experience, from our kitchen to your door.</p>
+      </header>
+
+      <section class="browser" aria-label="Foodie restaurant website preview">
+        <div class="browser-bar">
+          <span class="dot red"></span><span class="dot yellow"></span
+          ><span class="dot green"></span>
+          <div class="address-bar"></div>
+        </div>
+        <div class="site">
+          <nav class="navbar">
+            <a class="brand" href="#home"
+              ><span class="brand-mark">🍴</span> Foodie</a
+            >
+            <button class="mobile-menu" aria-label="Toggle navigation">
+              ☰
+            </button>
+            <div class="nav-links" id="navLinks">
+              <a class="active" href="#home">Home</a><a href="#menu">Menu</a
+              ><a href="#offers">Offers</a><a href="#about">About</a
+              ><a href="#contact">Contact</a>
+            </div>
+            <div class="nav-actions">
+              <button class="icon-button search-toggle" aria-label="Search">
+                ⌕
+              </button>
+              <button
+                class="icon-button"
+                aria-label="Account"
+                id="accountButton"
+              >
+                ♙
+              </button>
+              <button class="icon-button cart-open" aria-label="Open cart">
+                🛒<span class="cart-count">0</span>
+              </button>
+            </div>
+          </nav>
+
+          <section class="hero" id="home">
+            <div class="hero-copy">
+              <p class="eyebrow">FRESH • TASTY • DELIVERED</p>
+              <h2 class="hero-title-animate">
+                Delicious Food<br /><span>Delivered to You</span>
+              </h2>
+              <p>
+                Order your favorite meals online<br class="desktop-break" />
+                and enjoy at home.
+              </p>
+              <a class="primary-button" href="#menu"
+                >Order Now <span>→</span></a
+              >
+              <div class="hero-dots">
+                <button class="selected" aria-label="Slide 1"></button
+                ><button aria-label="Slide 2"></button
+                ><button aria-label="Slide 3"></button>
+              </div>
+            </div>
+            <div
+              class="hero-art"
+              role="img"
+              aria-label="Burger, fries and soda"
+            ></div>
+          </section>
+
+          <section class="categories section-pad">
+            <div class="category-list">
+              <button class="category active" data-category="All">
+                <span>🍽️</span><b>All Food</b>
+              </button>
+              <button class="category" data-category="Burgers">
+                <span>🍔</span><b>Burgers</b>
+              </button>
+              <button class="category" data-category="Pizza">
+                <span>🍕</span><b>Pizza</b>
+              </button>
+              <button class="category" data-category="Biryani">
+                <span>🍛</span><b>Biryani</b>
+              </button>
+              <button class="category" data-category="Noodles">
+                <span>🍜</span><b>Noodles</b>
+              </button>
+              <button class="category" data-category="Chicken">
+                <span>🍗</span><b>Chicken</b>
+              </button>
+              <button class="category" data-category="Desserts">
+                <span>🍰</span><b>Desserts</b>
+              </button>
+              <button class="category" data-category="Drinks">
+                <span>🥤</span><b>Drinks</b>
+              </button>
+            </div>
+          </section>
+
+          <section class="menu-section section-pad" id="menu">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow dark">MADE FRESH DAILY</p>
+                <h2>Popular Dishes</h2>
+              </div>
+              <button class="text-link" id="viewAll">
+                View All <span>→</span>
+              </button>
+            </div>
+            <div class="dish-grid" id="dishGrid"></div>
+            <p class="empty-state" id="emptyState" hidden>
+              No dishes found in this category yet.
+            </p>
+          </section>
+
+          <section class="offer section-pad" id="offers">
+            <div class="offer-copy">
+              <p>LIMITED TIME OFFER</p>
+              <h2>Special Combo Offer</h2>
+              <span>Get Burger + Fries + Drink</span>
+            </div>
+            <div class="discount">20%<small>OFF</small></div>
+            <div class="offer-food" aria-hidden="true">🍔 🍟 🥤</div>
+            <button class="offer-button" id="comboButton">
+              Get the Combo <span>→</span>
+            </button>
+          </section>
+
+          <section class="how section-pad" id="about">
+            <div class="section-heading centered">
+              <div>
+                <p class="eyebrow dark">SIMPLE & QUICK</p>
+                <h2>How to Order</h2>
+              </div>
+            </div>
+            <div class="steps">
+              <div class="step">
+                <div class="step-icon">▤<span>🍽</span></div>
+                <h3>Choose Food</h3>
+                <p>Browse the menu<br />and pick your items</p>
+              </div>
+              <div class="step-arrow">→</div>
+              <div class="step">
+                <div class="step-icon">🛒</div>
+                <h3>Add to Cart</h3>
+                <p>Review your order<br />and checkout</p>
+              </div>
+              <div class="step-arrow">→</div>
+              <div class="step">
+                <div class="step-icon">▱</div>
+                <h3>Make Payment</h3>
+                <p>Pay securely<br />online</p>
+              </div>
+              <div class="step-arrow">→</div>
+              <div class="step">
+                <div class="step-icon">🛵</div>
+                <h3>Get It Delivered</h3>
+                <p>Enjoy your food<br />at your doorstep</p>
+              </div>
+            </div>
+          </section>
+
+          <footer class="footer" id="contact">
+            <div class="footer-brand">
+              <span class="brand-mark">🍴</span>
+              <div>
+                <h2>Restaurant</h2>
+                <p>Fresh Food | Fast Delivery</p>
+              </div>
+            </div>
+            <div class="footer-col">
+              <h3>Quick Links</h3>
+              <a href="#home">Home</a><a href="#menu">Menu</a
+              ><a href="#offers">Offers</a><a href="#about">About Us</a>
+            </div>
+            <div class="footer-col">
+              <h3>Support</h3>
+              <a href="#contact">FAQs</a><a href="#contact">Track Order</a
+              ><a href="#contact">Contact Us</a
+              ><a href="#contact">Help Center</a>
+            </div>
+            <div class="footer-col contact-col">
+              <h3>Contact</h3>
+              <p>☎ &nbsp;+91 98765 43210</p>
+              <p>✉ &nbsp;support@restaurant.com</p>
+              <p>⌖ &nbsp;Bengaluru, India</p>
+            </div>
+            <div class="socials">
+              <a href="#contact" aria-label="Facebook">f</a
+              ><a href="#contact" aria-label="Instagram">◎</a
+              ><a href="#contact" aria-label="YouTube">▶</a
+              ><a href="#contact" aria-label="WhatsApp">◉</a>
+            </div>
+          </footer>
+        </div>
+      </section>
+      <p class="page-note">
+        A responsive HTML, CSS & JavaScript demo — customize the menu, images
+        and prices to make it yours.
+      </p>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="overlay" id="overlay"></div>
+    <aside
+      class="cart-panel"
+      id="cartPanel"
+      aria-label="Shopping cart"
+      aria-hidden="true"
+    >
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow dark">YOUR ORDER</p>
+          <h2>Shopping Cart</h2>
+        </div>
+        <button id="closeCart" class="close-button" aria-label="Close cart">
+          ×
+        </button>
+      </div>
+      <div id="cartItems" class="cart-items">
+        <p class="cart-empty">Your cart is empty. Add something delicious!</p>
+      </div>
+      <div class="cart-bottom">
+        <div class="cart-total">
+          <span>Subtotal</span><strong id="cartTotal">₹0</strong>
+        </div>
+        <button class="primary-button checkout-button" id="checkoutButton">
+          Continue to Checkout →</button
+        ><small>Demo checkout only. No payment is collected.</small>
+      </div>
+    </aside>
+    <dialog id="searchDialog" class="search-dialog">
+      <form method="dialog">
+        <button class="close-button" aria-label="Close search">×</button>
+        <h2>Find your favorite food</h2>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search burgers, pizza, biryani..."
+          autofocus
+        /><button class="primary-button" id="searchSubmit">
+          Search Menu →
+        </button>
+      </form>
+    </dialog>
+    <dialog id="accountDialog" class="account-dialog">
+      <form method="dialog">
+        <button class="close-button" aria-label="Close account">×</button
+        ><span class="brand-mark">🍴</span>
+        <h2>Welcome to Foodie</h2>
+        <p>Sign-in is a visual demo in this frontend version.</p>
+        <input type="email" placeholder="Enter your email" /><button
+          class="primary-button"
+          id="accountContinue"
+        >
+          Continue
+        </button>
+      </form>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>

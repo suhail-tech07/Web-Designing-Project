@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#24140f" />
+    <title>Order Confirmation — Foodie</title>
+    <link rel="stylesheet" href="order-confirmation.css" />
+    <script src="order-confirmation.js" defer></script>
+  </head>
+  <body>
+    <main class="receipt-shell">
+      <a class="brand" href="index.html"><span aria-hidden="true">🍴</span> Foodie</a>
+
+      <section class="confirmation-card" id="confirmationCard" hidden>
+        <header class="confirmation-heading">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <p class="eyebrow">ORDER CONFIRMED</p>
+          <h1>Thank you for your order!</h1>
+          <p class="welcome-message">
+            Your delicious food is being prepared. Here’s your order receipt.
+          </p>
+        </header>
+
+        <div class="order-meta">
+          <div>
+            <span>Order number</span>
+            <strong id="orderNumber"></strong>
+          </div>
+          <div>
+            <span>Order date</span>
+            <time id="orderDate"></time>
+          </div>
+        </div>
+
+        <div class="receipt-table-wrap">
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Qty</th>
+                <th scope="col">Price</th>
+                <th scope="col">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="receiptItems"></tbody>
+          </table>
+        </div>
+
+        <div class="receipt-total">
+          <span>Total</span>
+          <strong id="orderTotal"></strong>
+        </div>
+        <p class="demo-note">Demo checkout only. No payment is collected.</p>
+
+        <div class="receipt-actions">
+          <button class="print-button" id="printReceipt" type="button">
+            Print receipt
+          </button>
+          <a class="home-button" href="index.html">Continue browsing</a>
+        </div>
+      </section>
+
+      <section class="missing-order" id="missingOrder" hidden>
+        <h1>No order receipt found</h1>
+        <p>Place an order first, then your receipt will appear here.</p>
+        <a class="home-button" href="index.html">Back to Foodie</a>
+      </section>
+    </main>
+  </body>
+</html>
